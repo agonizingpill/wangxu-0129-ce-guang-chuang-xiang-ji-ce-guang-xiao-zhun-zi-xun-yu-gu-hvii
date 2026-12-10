@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 
-from domain import repair_shops, cameras, calibrations, touchpoints, forecasts
+from domain import repair_shops, cameras, calibrations, touchpoints, forecasts, print_cards
 from domain.meter_funnel import instant
 from runtime.errors import BusinessError
 
@@ -37,7 +37,8 @@ def seed(conn):
     ]
     conn.executemany('INSERT OR IGNORE INTO consultation_events VALUES(?,?,?,?,?,?)',
                      [(event, trace, kind, instant(at), 'touch-7', 1) for event, trace, kind, at in events])
-    return {"examples": len(source), "desk": 'forecast-7'}
+    print_registry = print_cards.seed_canonical(conn)
+    return {"examples": len(source), "desk": 'forecast-7', "print_registry": print_registry}
 
 
 def demo(conn):

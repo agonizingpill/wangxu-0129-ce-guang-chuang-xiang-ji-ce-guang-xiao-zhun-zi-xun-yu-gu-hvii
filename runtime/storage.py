@@ -26,16 +26,30 @@ def statements(path):
         raise RuntimeError(f"Incomplete SQL in {path.name}")
 
 
+SCHEMA_MARKER = "schema:bootstrap"
+
+
+def schema_signature(migrations, domain_schema):
+    # The migration file set is part of the signature: adding a migration file
+    # invalidates the fast path and replays the apply loop.
+    return "v2|" + ",".join(path.name for path in migrations) + (
+        "|domain" if domain_schema.is_file() else "|no-domain"
+    )
+
+
 def initialize(conn):
     schema = DOMAIN / "schema.sql"
     migrations = sorted((DOMAIN / "migrations").glob("*.sql"))
     known = conn.execute(
         "SELECT 1 FROM sqlite_master WHERE type='table' AND name='service_metadata'"
     ).fetchone()
-    if known and not migrations and conn.execute(
-        "SELECT 1 FROM service_metadata WHERE name='schema:domain'"
-    ).fetchone():
-        return
+    signature = schema_signature(migrations, schema)
+    if known:
+        marker = conn.execute(
+            "SELECT value FROM service_metadata WHERE name=?", (SCHEMA_MARKER,)
+        ).fetchone()
+        if marker is not None and marker["value"] == signature:
+            return
     conn.execute("BEGIN IMMEDIATE")
     try:
         for sql in statements(BASE / "runtime" / "schema.sql"):
@@ -48,6 +62,11 @@ def initialize(conn):
             for sql in statements(path):
                 conn.execute(sql)
             conn.execute("INSERT INTO service_metadata VALUES (?, 'applied')", (key,))
+        conn.execute(
+            "INSERT INTO service_metadata(name, value) VALUES (?, ?) "
+            "ON CONFLICT(name) DO UPDATE SET value=excluded.value",
+            (SCHEMA_MARKER, signature),
+        )
         conn.commit()
     except BaseException:
         conn.rollback()

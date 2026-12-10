@@ -1,0 +1,76 @@
+{
+  "run_ref": "print-run-1",
+  "plate": "shared-plate-001",
+  "cards_per_venue": 100,
+  "tolerance_per_hundred": 1,
+  "venues": [
+    {
+      "key": "old_customers",
+      "label": "老客回访",
+      "cards": 100,
+      "mix": {"M42": 0.8, "K": 0.2},
+      "mount_cards": {"M42": 80, "K": 20}
+    },
+    {
+      "key": "exhibition",
+      "label": "展会",
+      "cards": 100,
+      "mix": {"M42": 0.2, "K": 0.8},
+      "mount_cards": {"M42": 20, "K": 80}
+    }
+  ],
+  "strata": [
+    {
+      "mount": "K",
+      "channel": "phone",
+      "registry_ref": "reg-K-phone",
+      "sheets": 20,
+      "consultations_per_sheet": 10,
+      "appointments": 16,
+      "batch_ref": "batch-K-phone-200",
+      "batch_consultations": 200,
+      "batch_appointments": 20,
+      "batch_per_hundred": 10,
+      "note": "K口200个电话咨询：整批粗估每百人10个（约20），逐张十人单实绩合计16（每百人8）"
+    },
+    {
+      "mount": "K",
+      "channel": "web",
+      "registry_ref": "reg-K-web",
+      "sheets": 20,
+      "consultations_per_sheet": 10,
+      "appointments": 26,
+      "batch_ref": "batch-K-web-200",
+      "batch_consultations": 200,
+      "batch_appointments": 26,
+      "batch_per_hundred": 13,
+      "note": "K口客人上网约成的多"
+    },
+    {
+      "mount": "M42",
+      "channel": "phone",
+      "registry_ref": "reg-M42-phone",
+      "sheets": 20,
+      "consultations_per_sheet": 10,
+      "appointments": 30,
+      "batch_ref": "batch-M42-phone-200",
+      "batch_consultations": 200,
+      "batch_appointments": 30,
+      "batch_per_hundred": 15,
+      "note": "M42口客人打电话约成的多"
+    },
+    {
+      "mount": "M42",
+      "channel": "web",
+      "registry_ref": "reg-M42-web",
+      "sheets": 20,
+      "consultations_per_sheet": 10,
+      "appointments": 14,
+      "batch_ref": "batch-M42-web-200",
+      "batch_consultations": 200,
+      "batch_appointments": 14,
+      "batch_per_hundred": 7,
+      "note": "M42口网页登记实绩"
+    }
+  ]
+}

@@ -16,3 +16,7 @@
 ## 录入事件
 
 `record-consult-event` 接收 `event`、`trace`、`kind`、`at` 和 `touchpoint`。可在点击前收到预约上传，但只有预约事件时间晚于归因窗内的点击才能计入。`at` 必须含时区。
+
+## 联络卡印次决策
+
+预约转化登记（K/M42 × 电话/网址各 20 张十人单）→ `preprint-estimate` 得印前估数与单印版渠道选择 → `issue-print-run` 出本印次并冻结两处估数；付印后的 `record-correction` 只进入下一印次，同 `ref` 重试不重复出单。完整口径与数字见 [print-cards.md](print-cards.md)。
